@@ -14,10 +14,14 @@ import React from 'react';
 import { ActivityIndicator, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
+import { GroomingBookingScreen } from './src/screens/GroomingBookingScreen';
 import { HomeScreen } from './src/screens/HomeScreen';
 import { colors } from './src/theme/tokens';
 
+type Route = 'home' | 'grooming-booking';
+
 export default function App() {
+  const [route, setRoute] = React.useState<Route>('home');
   const [fontsLoaded] = useFonts({
     Fraunces_600SemiBold,
     Fraunces_700Bold,
@@ -37,7 +41,11 @@ export default function App() {
 
   return (
     <SafeAreaProvider>
-      <HomeScreen />
+      {route === 'home' ? (
+        <HomeScreen onNavigateToGrooming={() => setRoute('grooming-booking')} />
+      ) : (
+        <GroomingBookingScreen onBack={() => setRoute('home')} />
+      )}
       <StatusBar style="dark" />
     </SafeAreaProvider>
   );
