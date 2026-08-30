@@ -13,7 +13,11 @@ import { ServiceTile } from '../components/ServiceTile';
 import { StatTile } from '../components/StatTile';
 import { colors, radii, spacing, typography } from '../theme/tokens';
 
-export function HomeScreen() {
+type Props = {
+  onPressGrooming?: () => void;
+};
+
+export function HomeScreen({ onPressGrooming }: Props) {
   const insets = useSafeAreaInsets();
 
   return (
@@ -85,6 +89,7 @@ export function HomeScreen() {
               label="Grooming"
               backgroundColor={colors.brand.amber}
               icon={<Feather name="scissors" size={20} color={colors.brand.navy} />}
+              onPress={onPressGrooming}
             />
           </View>
         </View>
